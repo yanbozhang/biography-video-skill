@@ -1,0 +1,45 @@
+{
+  "schema_version": "1",
+  "openai_base_url": "https://api.openai.com/v1",
+  "openai_key_env": "OPENAI_API_KEY",
+  "chat_model": "gpt-4.1",
+  "image_model": "gpt-image-1",
+  "image_size": "1536x1024",
+  "image_quality": "high",
+  "image_input_fidelity": "high",
+  "speech_model": "gpt-4o-mini-tts",
+  "voice": "alloy",
+  "runway_base_url": "https://api.dev.runwayml.com/v1",
+  "runway_key_env": "RUNWAY_API_KEY",
+  "video_model": "gen4_turbo",
+  "capabilities": {
+    "verified": false,
+    "verified_at": null,
+    "evidence_id": null,
+    "image_reference": true,
+    "image_max_references": 8,
+    "video_mode": "first_frame",
+    "video_prompt_max_chars": 1000,
+    "video_durations": [
+      5,
+      10
+    ],
+    "video_ratios": [
+      "1280:720",
+      "720:1280"
+    ],
+    "real_people": false,
+    "children": false
+  },
+  "prices": {
+    "chat_usd": "0.05",
+    "image_usd": "0.20",
+    "speech_usd": "0.10",
+    "video_second_usd": "0.20"
+  },
+  "timeout_seconds": 120,
+  "poll_seconds": 5.0,
+  "poll_limit": 120,
+  "quality_attempts": 2,
+  "ffmpeg_threads": 2
+}

@@ -1,0 +1,128 @@
+{
+  "$defs": {
+    "Beat": {
+      "additionalProperties": false,
+      "properties": {
+        "second": {
+          "exclusiveMaximum": 30,
+          "minimum": 0,
+          "title": "Second",
+          "type": "integer"
+        },
+        "action": {
+          "minLength": 1,
+          "title": "Action",
+          "type": "string"
+        },
+        "camera": {
+          "minLength": 1,
+          "title": "Camera",
+          "type": "string"
+        }
+      },
+      "required": [
+        "second",
+        "action",
+        "camera"
+      ],
+      "title": "Beat",
+      "type": "object"
+    },
+    "Shot": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "event_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "stage_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Stage Id",
+          "type": "string"
+        },
+        "duration_seconds": {
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Duration Seconds",
+          "type": "integer"
+        },
+        "image_prompt": {
+          "maxLength": 10000,
+          "minLength": 1,
+          "title": "Image Prompt",
+          "type": "string"
+        },
+        "video_prompt": {
+          "maxLength": 5000,
+          "minLength": 1,
+          "title": "Video Prompt",
+          "type": "string"
+        },
+        "purpose": {
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "start_state": {
+          "minLength": 1,
+          "title": "Start State",
+          "type": "string"
+        },
+        "end_state": {
+          "minLength": 1,
+          "title": "End State",
+          "type": "string"
+        },
+        "sound": {
+          "default": "",
+          "title": "Sound",
+          "type": "string"
+        },
+        "beats": {
+          "items": {
+            "$ref": "#/$defs/Beat"
+          },
+          "title": "Beats",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "event_id",
+        "stage_id",
+        "duration_seconds",
+        "image_prompt",
+        "video_prompt",
+        "purpose",
+        "start_state",
+        "end_state",
+        "beats"
+      ],
+      "title": "Shot",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "shots": {
+      "items": {
+        "$ref": "#/$defs/Shot"
+      },
+      "maxItems": 120,
+      "minItems": 1,
+      "title": "Shots",
+      "type": "array"
+    }
+  },
+  "required": [
+    "shots"
+  ],
+  "title": "Storyboard",
+  "type": "object"
+}

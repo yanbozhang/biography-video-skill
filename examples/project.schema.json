@@ -1,0 +1,328 @@
+{
+  "$defs": {
+    "Event": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "stage_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Stage Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "narration": {
+          "maxLength": 1500,
+          "minLength": 1,
+          "title": "Narration",
+          "type": "string"
+        },
+        "scene": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Scene",
+          "type": "string"
+        },
+        "must_include": {
+          "default": true,
+          "title": "Must Include",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "date",
+        "stage_id",
+        "title",
+        "narration",
+        "scene"
+      ],
+      "title": "Event",
+      "type": "object"
+    },
+    "SoundCue": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "offset_seconds": {
+          "default": 0,
+          "maximum": 3600,
+          "minimum": 0,
+          "title": "Offset Seconds",
+          "type": "number"
+        },
+        "duration_seconds": {
+          "exclusiveMinimum": 0,
+          "maximum": 3600,
+          "title": "Duration Seconds",
+          "type": "number"
+        },
+        "gain_db": {
+          "default": -12,
+          "maximum": 0,
+          "minimum": -60,
+          "title": "Gain Db",
+          "type": "number"
+        }
+      },
+      "required": [
+        "event_id",
+        "file",
+        "duration_seconds"
+      ],
+      "title": "SoundCue",
+      "type": "object"
+    },
+    "Stage": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "photos": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Photos",
+          "type": "array"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "single_subject_confirmed": {
+          "default": false,
+          "title": "Single Subject Confirmed",
+          "type": "boolean"
+        },
+        "evidence": {
+          "default": "original_photos",
+          "enum": [
+            "original_photos",
+            "age_inference"
+          ],
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "date",
+        "photos",
+        "description"
+      ],
+      "title": "Stage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "person_name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Person Name",
+      "type": "string"
+    },
+    "birth_date": {
+      "format": "date",
+      "title": "Birth Date",
+      "type": "string"
+    },
+    "style": {
+      "default": "realistic",
+      "enum": [
+        "realistic",
+        "chibi"
+      ],
+      "title": "Style",
+      "type": "string"
+    },
+    "stages": {
+      "items": {
+        "$ref": "#/$defs/Stage"
+      },
+      "minItems": 1,
+      "title": "Stages",
+      "type": "array"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/Event"
+      },
+      "minItems": 1,
+      "title": "Events",
+      "type": "array"
+    },
+    "fps": {
+      "default": 24,
+      "enum": [
+        24,
+        25,
+        30
+      ],
+      "title": "Fps",
+      "type": "integer"
+    },
+    "width": {
+      "default": 1280,
+      "maximum": 3840,
+      "minimum": 320,
+      "multipleOf": 2,
+      "title": "Width",
+      "type": "integer"
+    },
+    "height": {
+      "default": 720,
+      "maximum": 2160,
+      "minimum": 240,
+      "multipleOf": 2,
+      "title": "Height",
+      "type": "integer"
+    },
+    "chapter_max_seconds": {
+      "default": 30,
+      "maximum": 30,
+      "minimum": 5,
+      "title": "Chapter Max Seconds",
+      "type": "integer"
+    },
+    "budget_usd": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Budget Usd"
+    },
+    "consent_confirmed": {
+      "default": false,
+      "title": "Consent Confirmed",
+      "type": "boolean"
+    },
+    "allow_age_inference": {
+      "default": false,
+      "title": "Allow Age Inference",
+      "type": "boolean"
+    },
+    "music": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Music"
+    },
+    "narration_audio": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Narration Audio",
+      "type": "object"
+    },
+    "subtitle_font": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Subtitle Font"
+    },
+    "storyboard_file": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Storyboard File"
+    },
+    "sound_cues": {
+      "items": {
+        "$ref": "#/$defs/SoundCue"
+      },
+      "title": "Sound Cues",
+      "type": "array"
+    },
+    "pronunciations": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Pronunciations",
+      "type": "object"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "person_name",
+    "birth_date",
+    "stages",
+    "events",
+    "budget_usd"
+  ],
+  "title": "Project",
+  "type": "object"
+}

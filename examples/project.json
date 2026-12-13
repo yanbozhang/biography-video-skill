@@ -1,0 +1,37 @@
+{
+  "schema_version": "1",
+  "id": "family_memory",
+  "title": "一路走来的日子",
+  "person_name": "请替换为已授权人物",
+  "birth_date": "1980-04-18",
+  "style": "realistic",
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "chapter_max_seconds": 30,
+  "budget_usd": "20.00",
+  "consent_confirmed": false,
+  "stages": [
+    {
+      "id": "young",
+      "date": "2002-07-01",
+      "photos": ["photos/young-front.jpg", "photos/young-side.jpg"],
+      "description": "青年阶段，保持原图中的面部和自然短发；浅灰衬衫、深色长裤，帆布包在右侧。",
+      "single_subject_confirmed": false,
+      "evidence": "original_photos"
+    }
+  ],
+  "events": [
+    {
+      "id": "leaving_home",
+      "date": "2002-07-01",
+      "stage_id": "young",
+      "title": "离乡工作",
+      "narration": "2002年7月1日，他离开家乡，开始在外地工作。",
+      "scene": "旧站台，阴天柔光，人物轻握右侧帆布包的包带，不出现未经证实的站名。"
+    }
+  ],
+  "pronunciations": {"2002年7月1日": "二零零二年七月一日"},
+  "narration_audio": {},
+  "sound_cues": []
+}
