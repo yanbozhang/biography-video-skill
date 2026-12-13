@@ -35,6 +35,21 @@ biography-video demo --style chibi --out /tmp/biography-chibi
 
 ## 接入真实素材与模型
 
+先收集人物各阶段照片、写完整生平与关键转折，再决定哪些事件入片。照片拍摄日期与事件日期分开记录。网页体验项目也可作为制作入口，无需把不存在的API能力标成已验证：
+
+```bash
+biography-video schema dossier
+biography-video prepare ./input/dossier.json --report ./input/preproduction.json
+biography-video schema studio-export
+biography-video inspect-export ./input/shot-export.json --report ./input/shot-check.json
+biography-video schema edit-timeline
+biography-video edit ./input/timeline.json --out ./outputs/browser-film
+```
+
+`dossier`保留年、月、日三种精度与来源，检查阶段照片和原图裁剪；`studio-export`绑定实际提交提示词、参考图、页面观察及导出媒体。`edit`使用已导出视频和实测旁白合成完整影片，默认去掉生成音轨，可逐段选择保留环境声。输出目录须为空，结果保留`REVIEW_REQUIRED`。检查只能证明本地证据完整与媒体可读，不能认证提供者来源、人物相似度或艺术质量。操作规程见[网页制作与前期资料](skills/biography-video/references/browser-production.md)。
+
+以下`run`与`resume`是独立的API执行路径，仍使用日级Project格式；不要将年份未知的日期补成1月1日，也不要为公共人物传记虚填本人授权。
+
 用 [project.json](examples/project.json) 和 [settings.json](examples/settings.json) 建立项目。照片路径相对于项目JSON文件；照片须先裁剪到已确认的单个人物。人物阶段的 `date` 是开始日期，下一阶段日期是其结束边界；事件不能引用其他年龄阶段。
 
 默认适配组合如下，模型名称只是可配置初始值，不代表当前账号一定可用：

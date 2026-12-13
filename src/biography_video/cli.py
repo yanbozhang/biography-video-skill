@@ -65,7 +65,14 @@ def main(argv=None) -> int:
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--style", choices=["realistic", "chibi"], default="realistic")
     p = sub.add_parser("schema")
-    p.add_argument("kind", choices=["project", "settings", "storyboard"])
+    p.add_argument("kind", choices=["project", "settings", "storyboard", "dossier", "studio-export", "edit-timeline"])
+    for name in ("prepare", "inspect-export"):
+        p = sub.add_parser(name)
+        p.add_argument("input", type=Path)
+        p.add_argument("--report", type=Path)
+    p = sub.add_parser("edit")
+    p.add_argument("timeline", type=Path)
+    p.add_argument("--out", type=Path, required=True)
     p = sub.add_parser("status")
     p.add_argument("--out", type=Path, required=True)
     p = sub.add_parser("reconcile")
@@ -80,8 +87,29 @@ def main(argv=None) -> int:
     p.add_argument("--confirm-identity-and-facts", action="store_true", required=True)
     args = parser.parse_args(argv)
     try:
+        from .dossier import Dossier, prepare
+        from .studio import EditTimeline, StudioExport, edit_film, inspect_export
         if args.command == "schema":
-            output({"project": Project, "settings": Settings, "storyboard": Storyboard}[args.kind].model_json_schema())
+            output({"project": Project, "settings": Settings, "storyboard": Storyboard,
+                    "dossier": Dossier, "studio-export": StudioExport,
+                    "edit-timeline": EditTimeline}[args.kind].model_json_schema())
+            return 0
+        if args.command == "edit":
+            root = args.out.resolve()
+            # Each edit gets its own directory: an interrupted attempt cannot leave
+            # an old result.json looking like approval of a new film.
+            if root.exists() and any(root.iterdir()):
+                raise ValueError("剪辑输出目录须为空，避免覆盖已审阅成片")
+            with project_lock(root):
+                output(edit_film(args.timeline.resolve(), root))
+            return 0
+        if args.command in {"prepare", "inspect-export"}:
+            result = (prepare if args.command == "prepare" else inspect_export)(args.input.resolve())
+            if args.report:
+                if args.report.resolve() == args.input.resolve():
+                    raise ValueError("报告不能覆盖输入文件")
+                atomic_json(args.report, result)
+            output(result)
             return 0
         if args.command in {"status", "reconcile", "approve"}:
             root = args.out.resolve()
